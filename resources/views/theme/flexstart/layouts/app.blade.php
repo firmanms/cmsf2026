@@ -243,6 +243,27 @@
 
   <!-- /GetButton.io widget -->
 
+  <!-- Visitor Tracker Integration -->
+  <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+      var backendApi = "{{ rtrim(env('ENDPOINT_BACKEND', 'http://cms2026.test/api'), '/') }}";
+      var domain = "{{ !empty(['profil']['domain']) ? ['profil']['domain'] : request()->getHost() }}";
+
+      if (backendApi && domain) {
+        fetch(backendApi + "/visitor/record", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "x-custom-header": domain
+          }
+        }).catch(function(e) {
+          console.debug("Visitor track failed", e);
+        });
+      }
+    });
+  </script>
+
 </body>
 
 </html>

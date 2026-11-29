@@ -39,7 +39,7 @@
 
 
 <!-- Stats Section -->
-{{-- @include('theme.flexstart.partial.visitor')  --}}
+@include('theme.flexstart.partial.visitor')
 <!-- /Stats Section -->
 
 <!-- Contact Section -->
